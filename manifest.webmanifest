@@ -1,0 +1,21 @@
+{
+  "name": "JEMAL AI",
+  "short_name": "JEMAL AI",
+  "description": "Your all-in-one AI workspace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080d20",
+  "theme_color": "#080d20",
+  "icons": [
+    {
+      "src": "/public/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/public/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
