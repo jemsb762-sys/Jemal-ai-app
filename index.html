@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d20"><meta name="description" content="JEMAL AI — your all-in-one AI assistant">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/public/icon-192.png">
+<link rel="apple-touch-icon" href="/public/icon-192.png">
+<title>JEMAL AI</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="/public/icon-192.png" alt="JEMAL AI"><div><b>JEMAL AI</b><small>ALL-IN-ONE AI</small></div></div>
+  <button class="new-chat" id="newChat">＋ New chat</button>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-mode="chat">✦ <span>AI Chat</span></button>
+  <button class="nav" data-mode="image">▧ <span>Image Studio</span></button>
+  <button class="nav" data-mode="code">⌘ <span>Code Assistant</span></button>
+  <button class="nav" data-mode="website">▣ <span>Website Builder</span></button>
+  <button class="nav" data-mode="app">▦ <span>App Builder</span></button>
+  <button class="nav" data-mode="writer">✎ <span>AI Writer</span></button>
+  <div class="side-spacer"></div>
+  <button class="nav" id="historyBtn">◷ <span>Chat history</span></button>
+  <button class="nav" id="settingsBtn">⚙ <span>Settings & API</span></button>
+  <div class="profile"><div class="avatar">J</div><div><b>Jemal User</b><small>Personal workspace</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="modeName">AI Chat</b></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button><button class="upgrade" id="installBtn">＋ Install App</button></div></header>
+<section class="content">
+<div class="welcome" id="welcome">
+  <div class="hero-icon"><img src="/public/icon-512.png" alt=""></div>
+  <div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div>
+  <h1>What can I help you<br><span>create today?</span></h1>
+  <p>Ask anything, build something amazing, or turn an idea into reality.</p>
+  <div class="quick-grid">
+    <button class="quick" data-prompt="Explain a difficult topic in simple steps."><i>✦</i><b>Learn something</b><small>Clear answers and explanations</small></button>
+    <button class="quick" data-mode="code" data-prompt="Help me write and debug code."><i>⌘</i><b>Write code</b><small>Build, debug and improve</small></button>
+    <button class="quick" data-mode="website" data-prompt="Create a modern responsive website plan for my idea."><i>▣</i><b>Build a website</b><small>Turn ideas into web projects</small></button>
+    <button class="quick" data-mode="writer" data-prompt="Help me write a professional document."><i>✎</i><b>Write content</b><small>Emails, plans and documents</small></button>
+  </div>
+</div>
+<div class="chat-area hidden" id="chatArea"><div class="messages" id="messages"></div></div>
+<div class="composer-wrap">
+  <div class="mode-hint" id="modeHint">✦ Ask JEMAL AI anything</div>
+  <form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message JEMAL AI..." required></textarea><button class="send" id="sendBtn" type="submit">↑</button></form>
+  <div class="composer-foot"><span>JEMAL AI can make mistakes. Verify important information.</span><span id="apiStatus">API not configured</span></div>
+</div>
+</section>
+</main>
+</div>
+<div class="modal hidden" id="settingsModal"><div class="modal-card"><button class="close" id="closeSettings">×</button><h2>Settings & API</h2><p>Connect a compatible AI provider to enable live responses. Your key is saved only in this browser.</p><label>AI Provider</label><select id="provider"><option value="groq">Groq (free tier available)</option><option value="openai">OpenAI compatible</option></select><label>API Key</label><input id="apiKey" type="password" placeholder="Paste your API key"><label>Model</label><input id="model" value="llama-3.3-70b-versatile"><label>API Base URL (optional)</label><input id="baseUrl" placeholder="Default provider endpoint"><button class="primary" id="saveSettings">Save settings</button><p class="tiny">For deployment, add GROQ_API_KEY (or OPENAI_API_KEY) in Vercel → Project → Settings → Environment Variables. Never put secret keys in frontend code.</p></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
